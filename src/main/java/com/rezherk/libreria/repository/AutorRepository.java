@@ -1,0 +1,16 @@
+package com.rezherk.libreria.repository;
+
+import com.rezherk.libreria.entity.Autor;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+
+public interface AutorRepository extends JpaRepository<Autor, Long> {
+
+    @Query("SELECT a FROM Autor a WHERE a.anioNacimiento <= :anio AND (a.anioMuerte IS NULL OR a.anioMuerte > :anio)")
+    List<Autor> buscarAutoresVivosEn(@Param("anio") int anio);
+
+
+}
